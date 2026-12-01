@@ -1,11 +1,12 @@
+
 name: Standard code checks (MyPy/Pylint/Black/Isort)
 
-on: [push, pull_request]
+on: push
 
 jobs:
   checks:
     if: "!contains(github.event.commits[0].message, '[skip ci]')"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v3
